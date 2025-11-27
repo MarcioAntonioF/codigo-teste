@@ -1,0 +1,87 @@
+package Menu.java.src.model;
+
+import javax.persistence.Entity;
+
+@Entity
+public class Prato extends ItemCardapio {
+
+    // Constantes de categoria
+    public static final String CATEGORIA_ENTRADA = "Entrada";
+    public static final String CATEGORIA_PRINCIPAL = "Prato Principal";
+    public static final String CATEGORIA_ACOMPANHAMENTO = "Acompanhamento";
+
+    public static final String TAMANHO_P = "P";
+    public static final String TAMANHO_M = "M";
+    public static final String TAMANHO_G = "G";
+
+    // Atributos
+    private String categoria;
+    private String tamanho;
+    private int tempoPreparo;
+
+    // Construtores
+    public Prato() {
+        super();
+    }
+
+    public Prato(int id, String nome, String descricao, double preco,
+            String categoria, String tamanho, int tempoPreparo) {
+        super(id, nome, descricao, preco);
+        this.categoria = categoria;
+        this.tamanho = tamanho;
+        this.tempoPreparo = tempoPreparo;
+    }
+
+    // Getters e Setters
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    public String getTamanho() {
+        return tamanho;
+    }
+
+    public void setTamanho(String tamanho) {
+        this.tamanho = tamanho;
+    }
+
+    public int getTempoPreparo() {
+        return tempoPreparo;
+    }
+
+    public void setTempoPreparo(int tempoPreparo) {
+        this.tempoPreparo = tempoPreparo;
+    }
+
+    // Métodos
+    @Override
+    public double calcularPrecoFinal() {
+        double precoFinal = getPreco();
+
+        if (TAMANHO_P.equals(tamanho)) {
+            precoFinal *= 0.8;
+        } else if (TAMANHO_M.equals(tamanho)) {
+            precoFinal *= 1.0;
+        } else if (TAMANHO_G.equals(tamanho)) {
+            precoFinal *= 1.3;
+        } else {
+            precoFinal *= 1.0;
+        }
+
+        return precoFinal;
+    }
+
+    @Override
+    public String getTipo() {
+        return "Prato";
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " | " + categoria + " | Tamanho: " + tamanho;
+    }
+}
